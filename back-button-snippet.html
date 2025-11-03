@@ -1,0 +1,74 @@
+<!-- 
+INSTRUCTIONS: Add this code to your demo web pages
+Place this code where you want to display the "Back" button
+
+Recommended positions: 
+- Top of page (in header)
+- Or bottom of page (in footer)
+-->
+
+<!-- Back Button -->
+<div style="position: fixed; bottom: 20px; right: 20px; z-index: 10000;">
+    <button id="backButton" 
+            style="background: #8B0000; 
+                   color: white; 
+                   border: none; 
+                   padding: 12px 24px; 
+                   border-radius: 8px; 
+                   cursor: pointer;
+                   font-size: 14px;
+                   font-weight: 600;
+                   box-shadow: 0 4px 12px rgba(139, 0, 0, 0.3);
+                   transition: all 0.3s ease;">
+        <i class="fas fa-arrow-left"></i> Back
+    </button>
+</div>
+
+<script>
+// Get original page URL from parameter or document.referrer
+function getReturnUrl() {
+    // Get from URL parameter
+    const urlParams = new URLSearchParams(window.location.search);
+    const returnUrl = urlParams.get('return');
+    
+    if (returnUrl) {
+        return decodeURIComponent(returnUrl);
+    }
+    
+    // If not available, use referrer
+    if (document.referrer && document.referrer !== window.location.href) {
+        return document.referrer;
+    }
+    
+    // Default return to homepage
+    return 'https://songlangcoder.github.io/'; // Replace with your homepage URL
+}
+
+// Add event listener for back button
+document.addEventListener('DOMContentLoaded', function() {
+    const backButton = document.getElementById('backButton');
+    
+    if (backButton) {
+        backButton.addEventListener('click', function() {
+            const returnUrl = getReturnUrl();
+            window.location.href = returnUrl;
+        });
+        
+        // Add hover effect
+        backButton.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-2px)';
+            this.style.boxShadow = '0 6px 16px rgba(139, 0, 0, 0.4)';
+        });
+        
+        backButton.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+            this.style.boxShadow = '0 4px 12px rgba(139, 0, 0, 0.3)';
+        });
+    }
+});
+</script>
+
+<!-- If you use Font Awesome (if not already included) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
